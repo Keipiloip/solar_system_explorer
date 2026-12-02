@@ -1,0 +1,60 @@
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    background-color: black;
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+}
+
+.navbar { 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 54px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.5);
+    
+    padding: 0 24px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 4;
+    
+}
+
+.navbar-brand {
+
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.navbar a:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.planet-image img {
+    object-fit: contain;
+    height: auto;
+    width: 700px;
+    position: absolute;
+    top: 10%;
+    left: 40%;
+}
+
+.planet-info {
+    position: absolute;
+    
+}
+
+
