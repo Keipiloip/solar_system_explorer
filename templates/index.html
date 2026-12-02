@@ -5,48 +5,59 @@
     <meta charset="UTF-8">
     <title>Solar System Explorer</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/carousel.js') }}" defer></script>
 </head>
 <body>
-    <h1>Solar System Explorer</h1>
-    <p>Utforsk solsystemets planeter.</p>
+    <nav class="navbar">
+        <span class="navbar-brand">🌏︎ Solar System Explorer</span>
+        <a href="/">Hjem</a>
+    </nav>
+    
+    <div class="planet-container" role="region" aria-label="Planetkarusell" tabindex="0">
+        <button class="carousel-button carousel-button--previous" type="button" aria-label="Forrige planet">‹</button>
+        <div class="planet-list">
+            <a class="planet-card" href="/planet/Mercury">
+                <img src="{{ url_for('static', filename='images/Mercury.png') }}" alt="">
+                <span class="planet-name">Mercury</span>
+            </a>
 
-    <div class="planet-container">
-    <div class="planet-list">
-        <a href="/planet/Mercury">
-            <img src="{{ url_for('static', filename='images/Mercury.png') }}" alt="Merkur">
-        </a>
+            <a class="planet-card" href="/planet/Venus">
+                <img src="{{ url_for('static', filename='images/Venus.png') }}" alt="">
+                <span class="planet-name">Venus</span>
+            </a>
 
-        <a href="/planet/Venus">
-            <img src="{{ url_for('static', filename='images/Venus.png') }}" alt="Venus">
-        </a>
+            <a class="planet-card side-planet previous" href="/planet/Earth">
+                <img src="{{ url_for('static', filename='images/Earth.png') }}" alt="">
+                <span class="planet-name">Earth</span>
+            </a>
 
-        <a href="/planet/Earth">
-            <img src="{{ url_for('static', filename='images/Earth.png') }}" alt="Jorden">
-        </a>
+            <a class="planet-card active-planet" href="/planet/Mars">
+                <img src="{{ url_for('static', filename='images/Mars.png') }}" alt="">
+                <span class="planet-name">Mars</span>
+            </a>
 
-        <a href="/planet/Mars">
-            <img src="{{ url_for('static', filename='images/Mars.png') }}" alt="Mars">
-        </a>
+            <a class="planet-card side-planet next" href="/planet/Jupiter">
+                <img src="{{ url_for('static', filename='images/Jupiter.png') }}" alt="">
+                <span class="planet-name">Jupiter</span>
+            </a>
 
-        <a href="/planet/Jupiter">
-            <img src="{{ url_for('static', filename='images/Jupiter.png') }}" alt="Jupiter">
-        </a>
+            <a class="planet-card saturn" href="/planet/Saturn">
+                <img src="{{ url_for('static', filename='images/Saturn.png') }}" alt="">
+                <span class="planet-name">Saturn</span>
+            </a>
 
-        <a class="saturn" href="/planet/Saturn">
-            <img src="{{ url_for('static', filename='images/Saturn.png') }}" alt="Saturn">
-        </a>
-        
-        <a href="/planet/Uranus">
-            <img src="{{ url_for('static', filename='images/Uranus.png') }}" alt="Uranus">
-        </a>
+            <a class="planet-card" href="/planet/Uranus">
+                <img src="{{ url_for('static', filename='images/Uranus.png') }}" alt="">
+                <span class="planet-name">Uranus</span>
+            </a>
 
-        <a href="/planet/Neptune">
-            <img src="{{ url_for('static', filename='images/Neptune.png') }}" alt="Neptun">
-        </a>
+            <a class="planet-card" href="/planet/Neptune">
+                <img src="{{ url_for('static', filename='images/Neptune.png') }}" alt="">
+                <span class="planet-name">Neptune</span>
+            </a>
+        </div>
+        <button class="carousel-button carousel-button--next" type="button" aria-label="Neste planet">›</button>
     </div>
-</div>
-
-  
 
 </body>
 </html>
