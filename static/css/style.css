@@ -3,7 +3,7 @@ body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
-    font-family: Arial, sans-serif;
+    font-family: "Orbitron", sans-serif;
     background-image: url("../images/galaxy.jpg");
     background-size: cover;
     background-position: center;
@@ -79,7 +79,6 @@ h1 {
     left: 50%;
     transform: translate(-50%, -50%);
     color: rgba(255, 255, 255, 0.45);
-    font-family: 'Arial Black', Impact, sans-serif;
     font-size: 90px;
     font-weight: 700;
     text-transform: uppercase;

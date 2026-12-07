@@ -45,8 +45,7 @@ def planet(planet_name):
     planet_info = [
     {
         "label": "Masse",
-        "value": f"{planet_data['mass']['massValue']:.2f}",
-        "exponent": planet_data["mass"]["massExponent"],
+        "value": f"{planet_data['mass']['massValue']:.2f} × 10^{planet_data['mass']['massExponent']} kg",
         "unit": "kg",
     },
     {
@@ -70,11 +69,11 @@ def planet(planet_name):
         "value": f"{planet_data['sideralOrbit'] / 365.25:.2f} jordår",
     },
     {
-        "label": "Døgn",
+        "label": "Døgn i timer",
         "value": f"{planet_data['sideralRotation']:.2f} timer",
     },
     {
-        "label": "Gjennomsnittstemperatur",
+        "label": "Snittstemp",
         "value": f"{round(planet_data['avgTemp'] - 273.15)} °C",
     },
 ]

@@ -3,20 +3,36 @@ body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
-    font-family: Arial, sans-serif;
-    background-color: black;
+    font-family: "Orbitron", sans-serif;
+    background-image: url("../images/galaxy.jpg");
     background-size: cover;
     background-position: center;
     color: #ffffff;
 }
 
+.Name h1 
+ {
+    font-weight: 700;
+    font-size: 90px;
+    margin: 0;
+    padding: 10px;
+    padding-left: 70px;
+    align-items: center;
+}
+
+.Name h1,
+.planet-info-card h2,
+.navbar-brand 
+.navbar {
+    font-family: "Orbitron", sans-serif;
+}
 .navbar { 
     display: flex;
     justify-content: space-between;
     align-items: center;
     height: 54px;
     width: 100%;
-    background-color: rgba(255, 255, 255, 0.5);
+    background-color: rgba(0, 0, 0, 0.5);
     
     padding: 0 24px;
     box-sizing: border-box;
@@ -53,8 +69,20 @@ body {
 }
 
 .planet-info {
-    position: absolute;
-    
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 1rem;
+    width: fit-content;
+    margin: 1rem;
 }
+
+.planet-info-card {
+    padding: 10px;
+    border: 2px solid #555;
+    border-radius: 10px;
+    background-color: #222;
+}
+
+
 
 
