@@ -41,7 +41,49 @@ def planet(planet_name):
         return"planet API returned status {response.status_code}.", 502
     
     planet_data = response.json()
-    return render_template("planet.html", planet_data=planet_data,  planet_name=planet_name)
+
+    planet_info = [
+    {
+        "label": "Masse",
+        "value": f"{planet_data['mass']['massValue']:.2f}",
+        "exponent": planet_data["mass"]["massExponent"],
+        "unit": "kg",
+    },
+    {
+        "label": "Volum",
+        "value": f"{planet_data['vol']['volValue'] * (10 ** planet_data['vol']['volExponent']):,.0f}".replace(",", " ") + " km³",
+    },
+    {
+        "label": "Diameter",
+        "value": f"{planet_data['meanRadius'] * 2:.0f} km",
+    },
+    {
+        "label": "Tetthet",
+        "value": f"{planet_data['density']:.2f} g/cm³",
+    },
+    {
+        "label": "Tyngdekraft",
+        "value": f"{planet_data['gravity']} m/s²",
+    },
+    {
+        "label": "Årslengde",
+        "value": f"{planet_data['sideralOrbit'] / 365.25:.2f} jordår",
+    },
+    {
+        "label": "Døgn",
+        "value": f"{planet_data['sideralRotation']:.2f} timer",
+    },
+    {
+        "label": "Gjennomsnittstemperatur",
+        "value": f"{round(planet_data['avgTemp'] - 273.15)} °C",
+    },
+]
+    return render_template(
+        "planet.html", 
+        planet_data=planet_data,  
+        planet_name=planet_name,
+        planet_info=planet_info
+        )
 
 
 

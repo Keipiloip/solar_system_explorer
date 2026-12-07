@@ -22,15 +22,13 @@
      alt="{{ planet_data.englishName or planet_data.name }}">
 </div>
 
-<div class ="planet-info">
-<p>Masse: {{ "%.2f"|format(planet_data.mass.massValue) }} × 10<sup>{{ planet_data.mass.massExponent }}</sup> kg</p>
-<p>Volum: {{ "{:,.0f}".format(planet_data.vol.volValue * (10 ** planet_data.vol.volExponent)) | replace(",", " ") }} km³</p>
-<p>Diameter: {{ "%.0f"|format(planet_data.meanRadius * 2) }} km</p>
-<p>Tetthet: {{ "%.2f"|format(planet_data.density) }} g/cm³</p>
-<p>Tyngdekraft: {{ planet_data.gravity }} m/s²</p>
-<p>Årslengde: {{ "%.2f"|format(planet_data.sideralOrbit / 365.25) }} jordår</p>
-<p>Døgn: {{ "%.2f"|format(planet_data.sideralRotation) }} timer</p>
-<p>Gjennomsnittstemperatur: {{ (planet_data.avgTemp - 273.15) | round | int }} °C</p>
+<div class = "planet-info">
+    {% for item in planet_info %}
+        <div class = "planet-info-card">
+            <h2>{{ item.label }}</h2>
+            <p>{{ item.value }}</p>
+        </div>
+    {% endfor %}
 </div>
 
 </body>
