@@ -35,17 +35,19 @@ A web application built with Flask that displays information about the planets i
 
 1. Clone the repository:
 
-   `git clone [repository URL]`
+   `git clone https://github.com/Keipiloip/solar_system_explorer.git`
 
-2. Open the project folder.
+2. Open the project folder in VS Code.
 
-3. Install the required dependencies:
+3. Open a terminal in the project folder (the folder containing `app.py`).
 
-   `pip install -r requirements.txt`
+4. Install the required dependencies:
 
-4. Create a `.env` file and add your own API key (see Environment Variables).
+   `python -m pip install -r requirements.txt`
 
-5. Start the application:
+5. Create a `.env` file and add your API key (see Environment Variables).
+
+6. Start the application:
 
    `python app.py`
 
