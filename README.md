@@ -11,6 +11,17 @@ A web application built with Flask that displays information about the planets i
 - Displays the current position of the International Space Station.
 - Shows the ISS altitude, speed and the country it is currently above.
 
+## Screenshots
+
+### Homepage
+![Homepage](static/images/Homepage.png)
+
+### Planet page
+![Planet page](static/images/Planetpage.png)
+
+### ISS tracker
+![ISS tracker](static/images/ISS%20Tracker.png)
+
 ## Technologies
 
 - Python
