@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template
+from flask import Flask, jsonify, render_template
 import requests
 import os
 from dotenv import load_dotenv
@@ -14,6 +14,8 @@ headers = {
     "Authorization": f"Bearer {API_KEY}",
     "Content-Type": "application/json"
 }
+
+ISS_API = "https://api.wheretheiss.at/v1"
 
 # Start Flask
 app = Flask(__name__)
@@ -82,7 +84,30 @@ def planet(planet_name):
         planet_data=planet_data,  
         planet_name=planet_name,
         planet_info=planet_info
-        )
+)
+
+
+@app.route("/api/iss")
+def iss_data():
+    position_response = requests.get(
+        f"{ISS_API}/satellites/25544",
+        params={"units": "kilometers"},
+        timeout=10,
+    )
+    position = position_response.json()
+
+    coordinates_response = requests.get(
+        f"{ISS_API}/coordinates/"
+        f"{position['latitude']},{position['longitude']}",
+        timeout=10,
+    )
+    location = coordinates_response.json()
+
+    return jsonify(
+        altitude_km=position["altitude"],
+        speed_kmh=position["velocity"],
+        country_code=location.get("country_code"),
+    )
 
 
 
