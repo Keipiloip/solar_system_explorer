@@ -56,7 +56,7 @@ Replace `your_api_key` with your actual API key.
 
 ## Project Structure
 
-text
+```text
 Solar-System-Explorer/
 │
 ├── README.md
@@ -80,3 +80,4 @@ Solar-System-Explorer/
     └── css/
         ├── planet.css
         └── style.css
+```
