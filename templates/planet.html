@@ -3,69 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/planet.css') }}">   
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/planet.css') }}">
+    <script src="{{ url_for('static', filename='js/iss.js') }}" defer></script>
     <title>planet</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<nav class="navbar">
-<span class="navbar-brand">🌏︎ Solar System Explorer</span>
-    <div class="navbar-actions">
-        <a href="{{ url_for('index') }}">Home</a>
-    <button
-        id="iss-button"
-        type="button"
-        onclick="document.getElementById('iss-modal').showModal(); loadIssData()"
-    >Where is ISS</button>
-    </div>
-</nav>
+    <nav class="navbar">
+        <span class="navbar-brand">🌏︎ Solar System Explorer</span>
+        <div class="navbar-actions">
+            <a href="{{ url_for('index') }}">Home</a>
+            <button
+                id="iss-button"
+                type="button"
+            >
+                Where is ISS
+            </button>
+        </div>
+    </nav>
 
-<dialog id="iss-modal" aria-labelledby="iss-modal-title">
-<h2 id="iss-modal-title">ISS Live</h2>
-<p>Altitude: <span id="iss-altitude">Waiting for data</span></p>
-<p>Speed: <span id="iss-speed">Waiting for data</span></p>
-<p>Over: <span id="iss-country">Waiting for data</span></p>
-<form method="dialog">
-    <button id="close-iss-modal" type="submit">Close</button>
-</form>
-</dialog>
+    <!-- show() opens this panel without blocking interaction with the page. -->
+    <dialog id="iss-modal" aria-labelledby="iss-modal-title">
+        <h2 id="iss-modal-title">ISS <span class="iss-live">Live</span></h2>
+        <p>Altitude: <span id="iss-altitude">Waiting for data</span></p>
+        <p>Speed: <span id="iss-speed">Waiting for data</span></p>
+        <p>Over: <span id="iss-country">Waiting for data</span></p>
+        <form method="dialog">
+            <button id="close-iss-modal" type="submit">Close</button>
+        </form>
+    </dialog>
 
-<main class="planet-layout">
-    <div class="planet-image">
-        <img
-            class="{% if planet_name|lower == 'saturn' %}saturn-image{% endif %}"
-            src="{{ url_for('static', filename='images/' + planet_name.capitalize() + '.png') }}"
-            alt="{{ planet_data.englishName or planet_data.name }}">
-    </div>
-
-    <section class="planet-content">
-        <div class="Name">
-            <h1>{{ planet_data.englishName or planet_data.name }}</h1>
+    <main class="planet-layout">
+        <div class="planet-image">
+            {# Saturn gets a wider class so its rings fit the layout. #}
+            <img
+                class="{% if planet_name|lower == 'saturn' %}saturn-image{% endif %}"
+                src="{{ url_for('static', filename='images/' + planet_name.capitalize() + '.png') }}"
+                alt="{{ planet_data.englishName or planet_data.name }}"
+            >
         </div>
 
-        <div class="planet-info">
-            {% for item in planet_info %}
-                <div class="planet-info-card">
-                    <h2>{{ item.label }}</h2>
-                    <p>{{ item.value }}</p>
-                </div>
-            {% endfor %}
-        </div>
-    </section>
-</main>
+        <section class="planet-content">
+            <div class="Name">
+                <h1>{{ planet_data.englishName or planet_data.name }}</h1>
+            </div>
 
-<script>
-async function loadIssData() {
-    const data = await (await fetch("/api/iss")).json();
-    document.getElementById("iss-altitude").textContent =
-        Math.round(data.altitude_km) + " km";
-    document.getElementById("iss-speed").textContent =
-        (Math.round(data.speed_kmh / 100) * 100).toLocaleString("en-US") + " km/h";
-    document.getElementById("iss-country").textContent =
-        data.country_code === "??" ? "International waters" : data.country_code;
-}
-</script>
+            <div class="planet-info">
+                {% for item in planet_info %}
+                    <div class="planet-info-card">
+                        <h2>{{ item.label }}</h2>
+                        <p>{{ item.value }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
 
 </body>
 </html>

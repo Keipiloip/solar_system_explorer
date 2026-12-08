@@ -10,6 +10,7 @@ body {
     color: #ffffff;
 }
 
+/* On desktop, information sits left and the planet image sits right. */
 .planet-layout {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -34,27 +35,25 @@ body {
 
 .Name h1,
 .planet-info-card h2,
-.navbar-brand 
+.navbar-brand,
 .navbar {
     font-family: "Orbitron", sans-serif;
 }
-.navbar { 
+
+.navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     height: 54px;
     width: 100%;
     background-color: rgba(0, 0, 0, 0.5);
-    
     padding: 0 24px;
     box-sizing: border-box;
     position: relative;
     z-index: 4;
-    
 }
 
 .navbar-brand {
-
     font-size: 24px;
     font-weight: bold;
 }
@@ -112,7 +111,7 @@ body {
 
 .navbar #iss-button {
     background-color: #222;
-    color:#ffffff;
+    color: #ffffff;
     border: 1px #222;
     padding: 10px 16px;
     border-radius: 8px;
@@ -159,5 +158,22 @@ body {
         grid-template-columns: 1fr;
     }
 }
+/* Panelet har fixed position og blir stående på samme sted i vinduet når siden rulles. */
+#iss-modal {
+    position: fixed;
+    top: auto;
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+    margin: 0;
+    width: 250px;
+    padding: 20px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+}
 
+.iss-live {
+    color: #22c55e;
+}
 

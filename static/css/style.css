@@ -30,6 +30,7 @@ h1 {
     height: 100%;
 }
 
+/* The carousel script shows only the active planet and its two neighbors. */
 .planet-list a {
     position: absolute;
     top: 52%;
@@ -114,21 +115,24 @@ h1 {
     top: 50%;
     z-index: 4;
     display: grid;
-    width: 48px;
-    height: 48px;
+    width: 80px;
+    height: 80px;
     place-items: center;
     transform: translateY(-50%);
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    border-radius: 50%;
-    background-color: rgba(0, 0, 0, 0.65);
-    color: #ffffff;
-    font-size: 32px;
+    border: none;
+    background: transparent;
+    color: transparent;
+    -webkit-text-stroke: 1.5px #ffffff;
+    paint-order: stroke fill;
+    font-family: "orbitron", serif;
+    font-size: 90px;
+    font-weight: 400;
     line-height: 1;
     cursor: pointer;
 }
 
 .carousel-button:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.65);
 }
 
 .carousel-button:focus-visible {
@@ -144,24 +148,20 @@ h1 {
     right: 20px;
 }
 
-.navbar { 
+.navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     height: 54px;
     width: 100%;
     background-color: rgba(0, 0, 0, 0.5);
-    
     padding: 0 24px;
     box-sizing: border-box;
     position: relative;
     z-index: 4;
-    
-    
 }
 
 .navbar-brand {
-
     font-size: 24px;
     font-weight: bold;
 }
@@ -179,6 +179,7 @@ h1 {
     background-color: rgba(255, 255, 255, 0.12);
 }
 
+/* Decorative edge fades stay transparent to clicks and scrolling. */
 body::before,
 body::after {
     content: "";
@@ -202,7 +203,7 @@ body::after {
 
 .navbar #iss-button {
     background-color: #222;
-    color:#ffffff;
+    color: #ffffff;
     border: 1px solid #222;
     padding: 10px 16px;
     border-radius: 8px;
@@ -217,4 +218,39 @@ body::after {
     display: flex;
     align-items: center;
     gap: 8px;
+}
+
+/* Panelet har fixed position og blir stående på samme sted i vinduet når siden rulles. */
+#iss-modal {
+    position: fixed;
+    top: auto;
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+    margin: 0;
+    width: 250px;
+    padding: 20px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    z-index: 5;
+}
+
+.iss-live {
+    color: #22c55e;
+}
+
+#close-iss-modal {
+    padding: 4px 8px;
+    border: none;
+    background-color: #222;
+    border-radius: 4px;
+    color: #ffffff;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+#close-iss-modal:hover {
+    background-color: rgba(255, 255, 255, 0.5);
 }

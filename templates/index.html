@@ -6,46 +6,42 @@
     <title>Solar System Explorer</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="{{ url_for('static', filename='js/carousel.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/iss.js') }}" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <nav class="navbar">
         <span class="navbar-brand">🌏︎ Solar System Explorer</span>
-    <div class="navbar-actions">
-        <a href="/">Home</a>
-    <button id="iss-button" type="button"
-        onclick="document.getElementById('iss-modal').showModal(); loadIssData()">
-        Where is ISS
-    </button>
-    </div>
+        <div class="navbar-actions">
+            <a href="/">Home</a>
+            <button
+                id="iss-button"
+                type="button"
+            >
+                Where is ISS
+            </button>
+        </div>
     </nav>
 
-<script>
-async function loadIssData() {
-    const data = await (await fetch("/api/iss")).json();
-    document.getElementById("iss-altitude").textContent = 
-        Math.round(data.altitude_km) + " km";
-    document.getElementById("iss-speed").textContent = 
-        (Math.round(data.speed_kmh / 100) * 100).toLocaleString("en-US") + " km/h";
-    document.getElementById("iss-country").textContent =
-    data.country_code === "??" ? "International waters" : data.country_code;
-}
-</script>
+    <!-- show() opens this panel without blocking interaction with the page. -->
+    <dialog id="iss-modal" aria-labelledby="iss-modal-title">
+        <h2 id="iss-modal-title">ISS <span class="iss-live">Live</span></h2>
 
-<dialog id="iss-modal" aria-labelledby="iss-modal-title">
-    <h2 id="iss-modal-title">ISS Live</h2>
+        <p>Altitude: <span id="iss-altitude">Waiting for data</span></p>
+        <p>Speed: <span id="iss-speed">Waiting for data</span></p>
+        <p>Over: <span id="iss-country">Waiting for data</span></p>
 
-    <p>Altitude: <span id="iss-altitude">Waiting for data</span></p>
-    <p>Speed: <span id="iss-speed">Waiting for data</span></p>
-    <p>Over: <span id="iss-country">Waiting for data</span></p>
-
-    <form method="dialog">
-        <button id="close-iss-modal" type="submit">Close</button>
-    </form>
-</dialog>
+        <form method="dialog">
+            <button id="close-iss-modal" type="submit">Close</button>
+        </form>
+    </dialog>
 
     <div class="planet-container" role="region" aria-label="Planetkarusell" tabindex="0">
-        <button class="carousel-button carousel-button--previous" type="button" aria-label="Forrige planet">‹</button>
+        <button
+            class="carousel-button carousel-button--previous"
+            type="button"
+            aria-label="Forrige planet"
+        >‹</button>
         <div class="planet-list">
             <a class="planet-card" href="/planet/Mercury">
                 <img src="{{ url_for('static', filename='images/Mercury.png') }}" alt="">
@@ -87,7 +83,11 @@ async function loadIssData() {
                 <span class="planet-name">Neptune</span>
             </a>
         </div>
-        <button class="carousel-button carousel-button--next" type="button" aria-label="Neste planet">›</button>
+        <button
+            class="carousel-button carousel-button--next"
+            type="button"
+            aria-label="Neste planet"
+        >›</button>
     </div>
 
 </body>
