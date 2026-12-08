@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="no">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Solar System Explorer</title>
@@ -11,9 +11,39 @@
 <body>
     <nav class="navbar">
         <span class="navbar-brand">🌏︎ Solar System Explorer</span>
-        <a href="/">Hjem</a>
+    <div class="navbar-actions">
+        <a href="/">Home</a>
+    <button id="iss-button" type="button"
+        onclick="document.getElementById('iss-modal').showModal(); loadIssData()">
+        Where is ISS
+    </button>
+    </div>
     </nav>
-    
+
+<script>
+async function loadIssData() {
+    const data = await (await fetch("/api/iss")).json();
+    document.getElementById("iss-altitude").textContent = 
+        Math.round(data.altitude_km) + " km";
+    document.getElementById("iss-speed").textContent = 
+        (Math.round(data.speed_kmh / 100) * 100).toLocaleString("en-US") + " km/h";
+    document.getElementById("iss-country").textContent =
+    data.country_code === "??" ? "International waters" : data.country_code;
+}
+</script>
+
+<dialog id="iss-modal" aria-labelledby="iss-modal-title">
+    <h2 id="iss-modal-title">ISS Live</h2>
+
+    <p>Altitude: <span id="iss-altitude">Waiting for data</span></p>
+    <p>Speed: <span id="iss-speed">Waiting for data</span></p>
+    <p>Over: <span id="iss-country">Waiting for data</span></p>
+
+    <form method="dialog">
+        <button id="close-iss-modal" type="submit">Close</button>
+    </form>
+</dialog>
+
     <div class="planet-container" role="region" aria-label="Planetkarusell" tabindex="0">
         <button class="carousel-button carousel-button--previous" type="button" aria-label="Forrige planet">‹</button>
         <div class="planet-list">

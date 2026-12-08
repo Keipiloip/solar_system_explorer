@@ -43,39 +43,74 @@ def planet(planet_name):
         return"planet API returned status {response.status_code}.", 502
     
     planet_data = response.json()
+    mass = planet_data["mass"]
+    exponent = mass["massExponent"]
+    scale = exponent // 3 * 3
+    scale_names = {
+        3: "thousand",
+        6: "million",
+        9: "billion",
+        12: "trillion",
+        15: "quadrillion",
+        18: "quintillion",
+        21: "sextillion",
+        24: "septillion",
+        27: "octillion",
+    }
+    scale_name = scale_names.get(scale)
+
+    if scale_name:
+        amount = mass["massValue"] * (10 ** (exponent - scale))
+        formatted_amount = f"{amount:.2f}".rstrip("0").rstrip(".")
+        mass_display = f"{formatted_amount} {scale_name} kg"
+    else:
+        mass_display = f"{mass['massValue']:.2f} × 10^{exponent} kg"
+
+    volume = planet_data["vol"]
+    volume_exponent = volume["volExponent"]
+    volume_scale = volume_exponent // 3 * 3
+    volume_scale_name = scale_names.get(volume_scale)
+
+    if volume_scale_name:
+        volume_amount = volume["volValue"] * (10 ** (volume_exponent - volume_scale))
+        formatted_volume = f"{volume_amount:.2f}".rstrip("0").rstrip(".")
+        volume_display = f"{formatted_volume} {volume_scale_name} km³"
+    else:
+        volume_amount = volume["volValue"] * (10 ** volume_exponent)
+        volume_display = f"{volume_amount:,.0f}".replace(",", " ") + " km³"
 
     planet_info = [
     {
-        "label": "Masse",
-        "value": f"{planet_data['mass']['massValue']:.2f} × 10^{planet_data['mass']['massExponent']} kg",
+        "label": "Mass",
+        "value": mass_display,
         "unit": "kg",
     },
     {
-        "label": "Volum",
-        "value": f"{planet_data['vol']['volValue'] * (10 ** planet_data['vol']['volExponent']):,.0f}".replace(",", " ") + " km³",
+        "label": "Volume",
+        "value": volume_display,
     },
     {
         "label": "Diameter",
         "value": f"{planet_data['meanRadius'] * 2:.0f} km",
     },
     {
-        "label": "Tetthet",
+        "label": "Density",
         "value": f"{planet_data['density']:.2f} g/cm³",
     },
     {
-        "label": "Tyngdekraft",
+        "label": "Gravity",
         "value": f"{planet_data['gravity']} m/s²",
     },
     {
-        "label": "Årslengde",
-        "value": f"{planet_data['sideralOrbit'] / 365.25:.2f} jordår",
+        "label": "Orbital Period",
+        "value": f"{planet_data['sideralOrbit'] / 365.25:.2f} Earth years",
     },
     {
-        "label": "Døgn i timer",
-        "value": f"{planet_data['sideralRotation']:.2f} timer",
+        "label": "Sidereal Rotation",
+        "value": f"{planet_data['sideralRotation']:.2f} hours",
     },
     {
-        "label": "Snittstemp",
+        "label": "Average Temperature",
         "value": f"{round(planet_data['avgTemp'] - 273.15)} °C",
     },
 ]

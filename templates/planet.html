@@ -10,27 +10,62 @@
 <body>
 
 <nav class="navbar">
-    <span class="navbar-brand">🌏︎ Solar System Explorer</span>
-    <a href="{{ url_for('index') }}">Hjem</a>
+<span class="navbar-brand">🌏︎ Solar System Explorer</span>
+    <div class="navbar-actions">
+        <a href="{{ url_for('index') }}">Home</a>
+    <button
+        id="iss-button"
+        type="button"
+        onclick="document.getElementById('iss-modal').showModal(); loadIssData()"
+    >Where is ISS</button>
+    </div>
 </nav>
 
-<div class ="Name">
-<h1>{{ planet_data.englishName or planet_data.name }}</h1>
-</div>
+<dialog id="iss-modal" aria-labelledby="iss-modal-title">
+<h2 id="iss-modal-title">ISS Live</h2>
+<p>Altitude: <span id="iss-altitude">Waiting for data</span></p>
+<p>Speed: <span id="iss-speed">Waiting for data</span></p>
+<p>Over: <span id="iss-country">Waiting for data</span></p>
+<form method="dialog">
+    <button id="close-iss-modal" type="submit">Close</button>
+</form>
+</dialog>
 
-<div class ="planet-image">
-    <img src="{{ url_for('static', filename='images/' + planet_name.capitalize() + '.png') }}"
-     alt="{{ planet_data.englishName or planet_data.name }}">
-</div>
+<main class="planet-layout">
+    <div class="planet-image">
+        <img
+            class="{% if planet_name|lower == 'saturn' %}saturn-image{% endif %}"
+            src="{{ url_for('static', filename='images/' + planet_name.capitalize() + '.png') }}"
+            alt="{{ planet_data.englishName or planet_data.name }}">
+    </div>
 
-<div class = "planet-info">
-    {% for item in planet_info %}
-        <div class = "planet-info-card">
-            <h2>{{ item.label }}</h2>
-            <p>{{ item.value }}</p>
+    <section class="planet-content">
+        <div class="Name">
+            <h1>{{ planet_data.englishName or planet_data.name }}</h1>
         </div>
-    {% endfor %}
-</div>
+
+        <div class="planet-info">
+            {% for item in planet_info %}
+                <div class="planet-info-card">
+                    <h2>{{ item.label }}</h2>
+                    <p>{{ item.value }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+
+<script>
+async function loadIssData() {
+    const data = await (await fetch("/api/iss")).json();
+    document.getElementById("iss-altitude").textContent =
+        Math.round(data.altitude_km) + " km";
+    document.getElementById("iss-speed").textContent =
+        (Math.round(data.speed_kmh / 100) * 100).toLocaleString("en-US") + " km/h";
+    document.getElementById("iss-country").textContent =
+        data.country_code === "??" ? "International waters" : data.country_code;
+}
+</script>
 
 </body>
 </html>

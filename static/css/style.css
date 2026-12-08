@@ -171,7 +171,8 @@ h1 {
     text-decoration: none;
     padding: 10px 16px;
     border-radius: 8px;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: #222;
+    border: 1px solid #222;
 }
 
 .navbar a:hover {
@@ -197,4 +198,23 @@ body::before {
 body::after {
     right: 0;
     background: linear-gradient(to left, rgba(0, 0, 0, 0.9), transparent);
+}
+
+.navbar #iss-button {
+    background-color: #222;
+    color:#ffffff;
+    border: 1px solid #222;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: "orbitron";
+}
+
+.navbar #iss-button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
